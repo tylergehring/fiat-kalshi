@@ -4,15 +4,15 @@ This repository contains a tool to interact with the [Kalshi](https://kalshi.com
 
 ## Features
 
-- **Kalshi API Integration**: Connects to the Kalshi API to fetch real-time market data.
-- **Signal Analysis**: Determines the best price and reward-to-risk ratio for potential bets.
-- **Email Notifications**: Automatically sends email alerts when a buy signal is triggered.
+- **Kalshi API Integration**: Connects to the Kalshi API using secure RSA key-based authentication.
+- **Smart Signal Analysis**: Scans thousands of markets to find opportunities with favorable Reward-to-Risk ratios.
+- **Advanced Filtering**: Filters markets by liquidity, volume, and spread to avoid low-quality opportunities.
+- **Direct Links**: Generates direct URLs to the Kalshi app for quick access to identified markets.
 
 ## Prerequisites
 
-- A Kalshi account and API credentials.
+- A Kalshi account and API credentials (RSA Key ID and Private Key).
 - Python 3.8+ (Recommended).
-- SMTP server details for sending emails (e.g., Gmail, AWS SES).
 
 ## Setup
 
@@ -24,7 +24,6 @@ This repository contains a tool to interact with the [Kalshi](https://kalshi.com
 
 2. Install dependencies:
    ```bash
-   # Example installation command
    pip install -r requirements.txt
    ```
 
@@ -33,29 +32,32 @@ This repository contains a tool to interact with the [Kalshi](https://kalshi.com
 Create a `.env` file in the root directory with the following variables:
 
 ```env
-# Kalshi Credentials
-KALSHI_EMAIL=your_kalshi_email
-KALSHI_PASSWORD=your_kalshi_password
-KALSHI_API_BASE_URL=https://trading-api.kalshi.com/trade-api/v2
+# Kalshi API Configuration
+KALSHI_API_BASE_URL=https://api.elections.kalshi.com/trade-api/v2
 
-# Email Settings
-EMAIL_HOST=smtp.gmail.com
-EMAIL_PORT=587
-EMAIL_USER=your_email@example.com
-EMAIL_PASSWORD=your_app_password
-RECIPIENT_EMAIL=recipient@example.com
+# Authentication (RSA Key - Recommended)
+KALSHI_API_KEY_ID=your_key_id_here
+KALSHI_API_PRIVATE_KEY_FILE=/path/to/your/kalshi.key
 
-# Strategy Settings
-BUY_SIGNAL_THRESHOLD=0.75
+# Authentication (Legacy - Email/Password)
+# KALSHI_EMAIL=your_email
+# KALSHI_PASSWORD=your_password
 ```
 
 ## Usage
 
-Run the main script to start monitoring markets:
+Run the main script to scan the markets:
 
 ```bash
-python main.py
+python3 main.py
 ```
+
+The script will:
+1. Authenticate with Kalshi.
+2. Fetch active markets (scanning multiple pages).
+3. Apply strategy filters (Liquidity, Volume, Spread, Price).
+4. Rank opportunities by Reward-to-Risk ratio.
+5. Print a table of the top 20 opportunities with direct links.
 
 ## License
 
